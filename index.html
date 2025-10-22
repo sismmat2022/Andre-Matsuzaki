@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Endemias - Matinhos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c7a7b 0%, #38a169 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 1rem;
+        }
+
+        nav li {
+            margin: 0 1.5rem;
+        }
+
+        nav a {
+            color: #2c7a7b;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38a169;
+        }
+
+        .hero {
+            background: white;
+            padding: 3rem 0;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero h2 {
+            color: #2c7a7b;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .news-section {
+            background: white;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .news-item {
+            padding: 1.5rem;
+            margin: 1rem 0;
+            background: #f8f9fa;
+            border-left: 4px solid #38a169;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+
+        .news-item:hover {
+            transform: translateX(5px);
+        }
+
+        .news-item h3 {
+            color: #2c7a7b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #38a169 0%, #2c7a7b 100%);
+            color: white;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2c7a7b;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #38a169;
+        }
+
+        .contact-info {
+            line-height: 2;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: #38a169;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 0.5rem 0;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🦟 Controle de Endemias</h1>
+            <p class="subtitle">Vigilância em Saúde - Matinhos/PR</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#noticias">Notícias</a></li>
+            <li><a href="#prevencao">Prevenção</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h2>Acompanhe as ações da Vigilância em Saúde</h2>
+                <p style="font-size: 1.1rem; color: #555; max-width: 800px; margin: 0 auto;">
+                    Agentes de Combate a Endemias e Agentes Comunitários de Saúde de Matinhos trabalhando pela saúde da nossa comunidade.
+                </p>
+            </div>
+        </section>
+
+        <section id="noticias" class="news-section">
+            <h2 style="color: #2c7a7b; margin-bottom: 1.5rem; text-align: center;">📢 Últimas Notícias</h2>
+            
+            <div class="news-item">
+                <h3>✅ Mutirão de limpeza no bairro Tabuleiro</h3>
+                <p>Sábado, 19/10 - Participe da ação comunitária para eliminar criadouros do mosquito Aedes aegypti.</p>
+            </div>
+
+            <div class="news-item">
+                <h3>💧 Coleta de resíduos volumosos</h3>
+                <p>Confira os pontos fixos de coleta em nosso município. Descarte correto previne a dengue!</p>
+            </div>
+
+            <div class="news-item">
+                <h3>📊 Atualização semanal dos índices</h3>
+                <p>Acompanhe os índices de infestação do Aedes aegypti em Matinhos e veja como está sua região.</p>
+            </div>
+
+            <div class="news-item">
+                <h3>💉 Dia D de Vacinação</h3>
+                <p><strong>Neste sábado, das 8h às 16h30</strong>, em todas as Unidades de Saúde do município.</p>
+                <p>✅ Atualização da caderneta<br>
+                   ✅ Campanha de multivacinação<br>
+                   ✅ Proteção e cuidado para nossas crianças</p>
+                <p style="margin-top: 1rem; font-style: italic;">Não deixe para depois! Vacinar é um ato de amor e proteção. ❤️</p>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>🫱🏼‍🫲🏽 Seu papel faz a diferença!</h2>
+            <p>Cada morador é essencial na luta contra o mosquito.</p>
+            <p style="font-size: 1.1rem; font-weight: 600;">Denuncie locais de risco, participe das campanhas e mantenha seu bairro limpo.</p>
+        </section>
+
+        <section id="prevencao">
+            <h2 style="color: #2c7a7b; margin: 2rem 0 1.5rem; text-align: center;">Como Prevenir</h2>
+            <div class="info-cards">
+                <div class="card">
+                    <h3>🏠 Em Casa</h3>
+                    <p>Elimine água parada em vasos, pneus, garrafas e calhas. Tampe caixas d'água e cisternas adequadamente.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🌳 No Quintal</h3>
+                    <p>Mantenha lixeiras tampadas, limpe ralos e não acumule entulho. Vire garrafas de boca para baixo.</p>
+                </div>
+
+                <div class="card">
+                    <h3>👥 Na Comunidade</h3>
+                    <p>Participe dos mutirões, denuncie focos e ajude a conscientizar seus vizinhos sobre a importância da prevenção.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="news-section">
+            <h2 style="color: #2c7a7b; margin-bottom: 1.5rem; text-align: center;">📞 Entre em Contato</h2>
+            <div class="contact-info" style="text-align: center; font-size: 1.1rem;">
+                <p><strong>Vigilância Ambiental</strong></p>
+                <p>Secretaria Municipal de Saúde de Matinhos</p>
+                <p>📧 <a href="mailto:endemiasmatinhos@gmail.com">endemiasmatinhos@gmail.com</a></p>
+                <p>☎️ <a href="tel:08003971610">0800-3971-610</a> (Ramal 839)</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre</h4>
+                    <p>Mobilização comunitária pelo fim dos criadouros do mosquito transmissor da dengue, zika e chikungunya.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Úteis</h4>
+                    <p><a href="#inicio">Início</a></p>
+                    <p><a href="#noticias">Notícias</a></p>
+                    <p><a href="#prevencao">Prevenção</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>endemiasmatinhos@gmail.com</p>
+                    <p>0800-3971-610 (Ramal 839)</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #444;">
+                © 2024 Controle de Endemias - Matinhos/PR
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
